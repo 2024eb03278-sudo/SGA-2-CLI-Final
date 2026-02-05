@@ -1,0 +1,54 @@
+Question 5 folder contains the shell script "sync.sh" and the directories and files I created to demonstrate this assignment question.
+The shell script command explanation
+1 dirA=$1
+dirB=$2$1 -> first argument $2 -> second argument
+2 ls "$dirA" > a.txt
+ls "$dirB" > b.txt
+
+store filename in lists, such as dirA in a.txt and dirB in b.txt
+
+3 echo "Files only in dirA:"
+ls "$dirA" > a.txt
+ls "$dirB" > b.txt
+comm -23 a.txt b.txt
+
+comm compares two sorted files line by line
+
+Columns:
+
+Only in first file
+
+Only in second file
+
+Common lines
+
+-23 means hide columns 2 and 3
+
+4 echo "Files only in dirB:"
+comm -13 a.txt b.txt
+
+Shows files only in dirB and -13 hides column 1 and 3.
+
+5 echo "Common files with comparison:"
+comm -12 a.txt b.txt | while read file
+do
+if cmp "$dirA/$file" "$dirB/$file" > /dev/null
+then
+echo "$file : SAME"
+else
+echo "$file : DIFFERENT"
+fi
+done
+
+This gives us filenames that exist in both directories.
+
+cmp compares binary content of two files, and then if they are same, it echoes the first command "file : SAME", else it echoes "file : DIFFERENT".
+
+6 rm a.txt b.txt
+
+This removes the temporary files and keeps the system clean from the unwanted files.
+
+Execution steps and Demonstration
+I first created the directories "dirA" and "dirB" using mkdir command.
+Then I added text files with some content in them in both directories, one file had matching names and different content, and the other file had matching names and matching content, the other files created were completely different from eachother.
+Then I proceeded to create the shell script "sync.sh" and used the command chmod to give execution permission, and then executed the file.
